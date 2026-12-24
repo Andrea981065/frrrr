@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Check, ShieldCheck, AlertTriangle } from 'lucide-react';
-import securityVisual from '../assets/images/cato_security_editorial_1798065461803.jpg';
+import { ArrowRight, Check, AlertTriangle } from 'lucide-react';
 import { COMPARISON_ROWS, SECURITY_PILLARS } from '../data/content';
 import { useReveal } from '../hooks/useReveal';
 
@@ -13,22 +12,22 @@ type ComparisonMode = 'cato' | 'standard';
 
 export function SecuritySection({ onOpenPrivacy, onContactClick }: SecuritySectionProps) {
   const [mode, setMode] = useState<ComparisonMode>('cato');
-  const [imgFailed, setImgFailed] = useState(false);
 
   const heading = useReveal<HTMLDivElement>();
-  const visual = useReveal<HTMLDivElement>();
   const table = useReveal<HTMLDivElement>();
 
   return (
     <section id="sicurezza" className="dark-section bg-[#0E0E0E] py-20 text-white sm:py-24 lg:py-32">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
-        {/* Intestazione editoriale + pannello sticky */}
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-14">
-          {/* Colonna sinistra sticky */}
-          <div className="lg:sticky lg:top-28 lg:col-span-5">
+        {/* Intestazione editoriale centrata + pilastri */}
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-14">
+          {/* Colonna sinistra centrata */}
+          <div className="lg:col-span-5">
             <div
               ref={heading.ref}
-              className={`reveal-block ${heading.visible ? 'is-visible' : ''}`}
+              className={`reveal-block mx-auto max-w-xl text-center ${
+                heading.visible ? 'is-visible' : ''
+              }`}
             >
               <p className="mb-3 text-sm font-medium text-[#2DD4BF] sm:mb-4">
                 Cosa ci differenzia davvero
@@ -48,34 +47,7 @@ export function SecuritySection({ onOpenPrivacy, onContactClick }: SecuritySecti
                 lavori con la massima tranquillità.
               </p>
 
-              <div
-                ref={visual.ref}
-                className={`reveal-block mt-8 overflow-hidden border border-white/12 bg-[#161616] ${
-                  visual.visible ? 'is-visible' : ''
-                }`}
-              >
-                {!imgFailed ? (
-                  <img
-                    src={securityVisual}
-                    alt="Strati architettonici in titanio anodizzato scuro a rappresentare sicurezza digitale e protezione strutturale dei dati"
-                    referrerPolicy="no-referrer"
-                    onError={() => setImgFailed(true)}
-                    className="aspect-[4/3] w-full object-cover"
-                  />
-                ) : (
-                  <div className="flex aspect-[4/3] w-full items-center justify-center bg-[#161616]">
-                    <ShieldCheck className="h-12 w-12 text-[#2DD4BF]" aria-hidden="true" />
-                  </div>
-                )}
-                <div className="flex flex-col gap-1 border-t border-white/12 px-4 py-3.5 text-xs text-neutral-300 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-2 sm:px-5">
-                  <span>Questo sito dimostra il nostro standard</span>
-                  <span className="font-medium text-[#2DD4BF] tabular-nums">
-                    0 cookie · 0 tracker · 0 CDN terzi
-                  </span>
-                </div>
-              </div>
-
-              <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+              <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-4">
                 <button
                   type="button"
                   onClick={onOpenPrivacy}
@@ -87,7 +59,7 @@ export function SecuritySection({ onOpenPrivacy, onContactClick }: SecuritySecti
                 <button
                   type="button"
                   onClick={onContactClick}
-                  className="nav-underline self-center py-2.5 text-sm font-medium text-neutral-300 hover:text-white whitespace-nowrap sm:self-auto cursor-pointer"
+                  className="nav-underline py-2.5 text-sm font-medium text-neutral-300 hover:text-white whitespace-nowrap cursor-pointer"
                 >
                   Richiedi una verifica gratuita
                 </button>
