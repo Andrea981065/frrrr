@@ -1,0 +1,6 @@
+{
+  "name": "Cato Enterprise",
+  "description": "Siti web, app mobile e software desktop su misura con conformità GDPR nativa e cybersecurity integrata fin dal primo giorno.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
